@@ -14,7 +14,7 @@ Inductive spatio-temporal kriging aims to infer signals at unobserved locations 
 
 ## Framework
 
-![Overview of the DeMIST framework](assets/framework.png)
+![Overview of the DeMIST framework](framework.png)
 
 DeMIST separates inductive spatio-temporal kriging into two stages: **multimodal coarse kriging**, which adapts spatial relations to estimate a graph-induced prior, and **uncertainty-guided residual refinement**, which uses multimodal-conditioned diffusion to recover local residuals.
 
@@ -28,37 +28,6 @@ DeMIST separates inductive spatio-temporal kriging into two stages: **multimodal
 | `utils/` | Evaluation metrics, graph utilities, and helper functions |
 | `assets/` | Figures used in this README |
 
-## Data Preparation
 
-Datasets and precomputed LLaVA embeddings are not bundled with this repository and must be obtained separately before training. Place them under the `datasets/` paths expected by the preprocessing and training scripts.
-
-The command-line dataset names correspond to the paper as follows:
-
-| Paper | Command-line argument |
-| --- | --- |
-| TERRA-UK | `--dataset TERRA` |
-| TERRA-CH | `--dataset TERRA-CH` |
-| BIKE-NYC | `--dataset NYC` |
-| JUNCTION-BJ | `--dataset TZ-JUNCTION` |
-
-## Training Commands
-
-```bash
-python -m experiments.train_two_stage_ST --dataset TERRA --device cuda:0 --ddim_eta 0.0 --batch_size 32
-```
-
-```bash
-python -m experiments.train_two_stage_ST --dataset TERRA-CH --device cuda:0 --ddim_eta 0.0 --batch_size 32
-```
-
-```bash
-python -m experiments.train_two_stage_ST --dataset NYC --device cuda:0 --ddim_eta 0.0 --batch_size 32 --nyc_min_mean 1.0 --nyc_data_path datasets/nyc/bike_flow_matrix_area.npy
-```
-
-```bash
-python -m experiments.train_two_stage_ST --dataset TZ-JUNCTION --device cuda:0 --ddim_eta 0.0 --batch_size 32
-```
-
-## License
 
 This repository includes an [Apache License 2.0](LICENSE).
